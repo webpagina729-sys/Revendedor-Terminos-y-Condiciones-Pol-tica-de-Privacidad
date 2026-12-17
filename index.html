@@ -630,10 +630,15 @@ function jumpTo(prefix, num){
   requestAnimationFrame(()=>{
     setTimeout(()=>{
       const target = document.getElementById(`${prefix}-sec-${num}`);
-      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
-      target.style.transition='background .6s ease';
-      target.style.background = 'var(--blue-soft)';
-      setTimeout(()=>{ target.style.background=''; }, 1200);
+      // 🔒 FIX: antes solo el scrollIntoView estaba protegido por el
+      // if(target) — las líneas siguientes podían tirar error si el
+      // elemento no existía en el DOM.
+      if(target){
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        target.style.transition='background .6s ease';
+        target.style.background = 'var(--blue-soft)';
+        setTimeout(()=>{ target.style.background=''; }, 1200);
+      }
     }, 60);
   });
 }
